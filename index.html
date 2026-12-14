@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CSV Tiếng Việt</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f6ef;color:#163e39;font:16px/1.55 system-ui,sans-serif;margin:0}
+main{width:min(92%,900px);margin:30px auto 60px}header,.bar{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #cad8ce;padding-bottom:18px}b{letter-spacing:.07em}b i{display:inline-grid;place-items:center;width:36px;height:36px;background:#ffcb73;border-radius:50%;margin-right:10px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.15;letter-spacing:-.04em;margin:36px 0 12px;max-width:750px}
+p{max-width:680px;margin:0 0 24px}button,select,a{font:inherit;color:inherit;border:1px solid #afc6bd;background:white;border-radius:9px;padding:10px 15px;cursor:pointer;text-decoration:none;font-weight:600}
+button:hover,a:hover,select:hover{border-color:#185d4d;box-shadow:0 2px 6px #25453412}
+.primary,a{background:#146152;color:white;border-color:#146152}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #d17b21}
+#zone{border:2px dashed #92b7a7;background:#e8f1e9;padding:36px 14px;text-align:center;border-radius:16px}
+#zone.over{border-color:#146152;background:#d4e9db}
+#zone button{margin:5px}small{display:block;margin:9px 0;color:#486760}section{background:white;padding:20px;margin:10px 0;border-radius:15px;border:1px solid #d3e0d9}
+#status{margin:18px 0;overflow-wrap:anywhere;font-weight:600}#status.err{color:#9d331e}
+.scroll{overflow:auto;max-height:330px;margin:12px 0}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:8px 12px;border:1px solid #dae4de;max-width:300px;min-width:92px;white-space:pre-wrap;overflow-wrap:anywhere}th{background:#f0f5f1}
+#foot{margin-top:20px;font-size:14px;color:#49655e}
+</style>
+<main>
+<header><b><i>Đ</i> CSV Tiếng Việt</b><button id="lang">English</button></header>
+<h1 id="headline">Mở CSV tiếng Việt trong Excel</h1>
+<p id="intro"></p>
+<div id="zone"><input type="file" id="file" hidden accept=".csv,.tsv,text/csv"><button class="primary" id="pick"></button><button id="demo"></button><small id="help"></small></div>
+<div id="status" role="status"></div>
+<section id="result" hidden>
+<div class="bar"><label><span id="sepLabel"></span> <select id="sep"><option value=",">,</option><option value=";">;</option><option value="tab">Tab</option></select></label><a id="download" download></a></div>
+<div class="scroll"><table id="grid"></table></div>
+<small id="note"></small>
+</section>
+<p id="foot"></p>
+<noscript>Bật JavaScript để sử dụng công cụ. Enable JavaScript to continue.</noscript>
+</main>
+<script src="csv.js"></script>
+<script src="app.js"></script>
+</html>
